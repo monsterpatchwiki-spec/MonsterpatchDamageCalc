@@ -808,6 +808,9 @@ function getMultiplier(attackType, defTypes) {
         if (base === 2 && defTypes.includes(attackType)) base = 1;
         multiplier *= base;
     });
+    // Double effective is 3x (not 4x); double resist is 0.33x (not 0.25x)
+    if (multiplier === 4) multiplier = 3;
+    else if (multiplier === 0.25) multiplier = 0.33;
     return multiplier;
 }
 
