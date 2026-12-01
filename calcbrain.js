@@ -642,6 +642,19 @@ const heldItemData = {
 };
 
 const heldItemList = Object.keys(heldItemData);
+
+// Held item effects the damage calc applies automatically. Items with a
+// 50% BATTLE START chance (POTATO, EGGPLANT, CABBAGE, etc.) are not applied
+// automatically; use the matching status toggles instead.
+const heldItemEffects = {
+    "CRYSTAL HORN": { physicalDamagePercent: 15 },
+    "MAGE HAT":     { magicalDamagePercent: 15 },
+    "DRAGON SCALE": { critChanceBonus: 15 }
+};
+
+function getSlotItem(num) {
+    return document.getElementById(`itemSelect-${num}`)?.value || "";
+}
 const types = ["Fireborn","Atlantian","Overgrowth","Whimsical","Nightwatch","Mystic","Dragoon","Ironclad","Brawler","Normal"];
 const gradeMap = {'S': 1.0, 'A': 0.9, 'B': 0.85, 'C': 0.8, 'D': 0.75};
 
@@ -1045,7 +1058,10 @@ function createSlot(num) {
     }).join('');
 
     let vibeOptions = vibes.map(v => `<option>${v}</option>`).join('');
-    let itemOptions = heldItemList.map(i => `<option>${i}</option>`).join('');
+    const itemOpt = i => `<option value="${i}">${i}</option>`;
+    let itemOptions =
+        `<optgroup label="Battle Items">${heldItemList.filter(i => heldItemData[i].category === 'combat').map(itemOpt).join('')}</optgroup>` +
+        `<optgroup label="Other Items (no battle effect)">${heldItemList.filter(i => heldItemData[i].category !== 'combat').map(itemOpt).join('')}</optgroup>`;
     let tierOpts = ['S','A','B','C','D'].map(t => `<option value="${t}">${t}</option>`).join('');
     // Growth-point dropdown options are capped per stat: HP/DEF/RES max out
     // at 2, ATK/MAG/SPD max out at 3. A separate team-wide 5-point cap is
@@ -1087,7 +1103,8 @@ function createSlot(num) {
                         <option value="">Select Mon</option>${monOptions}
                     </select>
                 </div>
-                <select id="itemSelect-${num}"><option value="">Held Item</option>${itemOptions}</select>
+                <select id="itemSelect-${num}" onchange="updateItemDisplay(${num})"><option value="">Held Item</option>${itemOptions}</select>
+                <div id="item-desc-${num}"></div>
             </div>
         </div>
         
@@ -1159,6 +1176,16 @@ function createSlot(num) {
                 <label style="font-weight:bold; color: var(--black);">VIBE:</label> <select id="vibe-${num}" onchange="updateStats(${num})" style="margin-top:5px;">${vibeOptions}</select>
             </div>
         </div></div>`;
+}
+
+function updateItemDisplay(num) {
+    const sel = document.getElementById(`itemSelect-${num}`);
+    const descDiv = document.getElementById(`item-desc-${num}`);
+    if (!sel || !descDiv) return;
+    const item = heldItemData[sel.value];
+    descDiv.innerHTML = item
+        ? `<div style="font-size: 0.8em; padding: 6px; background: rgba(0,0,0,0.05); margin-top: 5px; border-left: 3px solid var(--black);">${item.description}</div>`
+        : "";
 }
 
 function updatePassiveDisplay(passiveName, slotId) {
@@ -1270,6 +1297,7 @@ function importSquad() {
                 document.querySelector(`.slot:nth-child(${num}) .sparkle-checkbox`).checked = !!slot.sparkle;
                 monSelect.value = slot.mon || "";
                 document.getElementById(`itemSelect-${num}`).value = slot.item || "";
+                updateItemDisplay(num);
 
                 // Repopulate move/passive dropdowns for this mon before setting values
                 updateSprite(num);
@@ -1958,11 +1986,18 @@ function calculateDamage() {
     const offensiveStat = (atkStats[usedOffKey] || 0) * (atkStatusMods[usedOffKey] || 1);
     const defensiveStat = (defStats[defStatKey] || 0) * (defStatusMods[defStatKey] || 1);
 
+    const atkItem = getSlotItem(atkNum);
+    const atkItemEff = heldItemEffects[atkItem] || {};
+    const itemDamagePercent = isMagical
+        ? (atkItemEff.magicalDamagePercent || 0)
+        : (atkItemEff.physicalDamagePercent || 0);
+    const itemCritChance = atkItemEff.critChanceBonus || 0;
+
     const manualModifiers = {
         forceCrit: isModBtnActive('dmg-crit'),
         shieldRipper: isModBtnActive('dmg-shieldripper'),
         reductionPercent: (parseFloat(document.getElementById('dmg-reduction')?.value) || 0) + defMods.damageTakenPercent + defStatusMods.shellPercent,
-        bonusDamagePercent: (parseFloat(document.getElementById('dmg-bonus')?.value) || 0) + atkMods.damagePercent,
+        bonusDamagePercent: (parseFloat(document.getElementById('dmg-bonus')?.value) || 0) + atkMods.damagePercent + itemDamagePercent,
         defTokens: parseFloat(document.getElementById('dmg-tokens')?.value) || 0
     };
 
@@ -1993,7 +2028,7 @@ const hits = (parseInt(moveObj.trigger) || 1) + atkMods.extraTriggers + (consume
     else killChance = ((totalMax - currentHP) / (totalMax - totalMin)) * 100;
     killChance = clamp(killChance, 0, 100);
 
-    const critChance = clamp(atkMods.critChanceBonus, 0, 100);
+    const critChance = clamp(atkMods.critChanceBonus + itemCritChance, 0, 100);
 
     let effectivenessNote = "Neutral";
     if (houseMultiplier > 1) effectivenessNote = "Super effective";
@@ -2006,7 +2041,8 @@ const hits = (parseInt(moveObj.trigger) || 1) + atkMods.extraTriggers + (consume
         ${hits > 1 ? `<br><span style="font-size:15px;">${hits} hits</span>` : ''}
         ${manualModifiers.forceCrit ? '<br><span style="color:#e74c3c;font-size:15px;">CRIT</span>' : ''}
         <br><span style="font-size:15px;">Kill chance: ${killChance.toFixed(0)}%</span>
-        ${critChance > 0 ? `<br><span style="font-size:15px;">Passive crit chance: +${critChance}%</span>` : ''}
+        ${critChance > 0 ? `<br><span style="font-size:15px;">Bonus crit chance: +${critChance}%</span>` : ''}
+        ${itemDamagePercent > 0 ? `<br><span style="font-size:15px;">${atkItem}: +${itemDamagePercent}% damage</span>` : ''}
         <br><span style="font-size:15px;">
             ${moveName} (${moveType || 'Unknown'}) vs ${defTypes.join('/') || 'no type'}
             &mdash; x${houseMultiplier} (${effectivenessNote})${stabMultiplier > 1 ? ' | STAB x1.25' : ''}
