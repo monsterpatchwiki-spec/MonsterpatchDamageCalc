@@ -613,7 +613,35 @@ const passiveData = {
 
 // --- 1. DATA AND DECLARATIONS ---
 const vibes = ["Playful (MAG+/ATK-)", "Lazy (DEF+/ATK-)", "Humble (RES+/ATK-)", "Suave (SPD+/ATK-)", "Spicy (ATK+/MAG-)", "Somber (DEF+/MAG-)", "Mellow (RES+/MAG-)", "Bouncy (SPD+/MAG-)", "Reckless (ATK+/DEF-)", "Dramatic (MAG+/DEF-)", "Sweet (RES+/DEF-)", "Daring (SPD+/DEF-)", "Wild (ATK+/RES-)", "Goofy (MAG+/RES-)", "Clumsy (DEF+/RES-)", "Anxious (SPD+/RES-)", "Fierce (ATK+/SPD-)", "Zesty (MAG+/SPD-)", "Stalwart (DEF+/SPD-)", "Shy (RES+/SPD-)"];
-const heldItemList = ["Item A", "Item B", "Item C"];
+   
+const heldItemData = {
+    "PLUMBERRY": { category: "combat", description: "TURN START: If HP is below 50%, heal 15% MAX HP. Once per battle." },
+    "NOCONUT": { category: "combat", description: "BATTLE START: Gain SHIELD equal to 15% MAX HP." },
+    "GHOSTBERRY": { category: "combat", description: "BATTLE START: 50% chance to gain EVADE 1." },
+    "CARROT": { category: "combat", description: "BATTLE START: 50% chance to gain REGEN 3." },
+    "CABBAGE": { category: "combat", description: "BATTLE START: 50% chance to gain DEF UP 2." },
+    "PUNKIN": { category: "combat", description: "BATTLE START: 50% chance to increase MAX HP by 10%." },
+    "CORN": { category: "combat", description: "BATTLE START: 50% chance to gain HASTE 2." },
+    "EGGPLANT": { category: "combat", description: "BATTLE START: 50% chance to gain MAG UP 2." },
+    "ONION": { category: "combat", description: "BATTLE START: 50% chance to apply BLIND 2 to FRONT ENEMIES." },
+    "POTATO": { category: "combat", description: "BATTLE START: 50% chance to gain ATK UP 2." },
+    "BROCKLY": { category: "combat", description: "BATTLE START: 50% chance to gain HEXPROOF 2." },
+    "TURNOP": { category: "combat", description: "BATTLE START: 50% chance to gain INVINCIBLE 1." },
+    "CRYSTAL HORN": { category: "combat", description: "Physical moves deal 15% more damage." },
+    "DRAGON SCALE": { category: "combat", description: "Increase CRIT CHANCE by 15%." },
+    "LIGHTNING SHROOM": { category: "combat", description: "ON ATTACK: 20% chance to apply STUN 1." },
+    "TIME SHARD": { category: "combat", description: "TURN START: Reduce this MoN's move cooldowns by 1." },
+    "MAGE HAT": { category: "combat", description: "Magical moves deal 15% more damage." },
+    "BALL OF FIRE": { category: "combat", description: "ON ATTACK: 50% chance to apply BURN 2." },
+    "VIBE CHARM": { category: "other", description: "BREEDING: If a parent holds this, the egg gets that parent's VIBE." },
+    "ABILITY CHARM": { category: "other", description: "BREEDING: If a parent holds this, the egg gets that parent's first passive." },
+    "EXP STAR": { category: "other", description: "This MoN gains double EXP from battles." },
+    "SPARKLY BALLOON": { category: "other", description: "Double the chance of finding SPARKLY MoNs." },
+    "MoN MAGNET": { category: "other", description: "Wild encounters always have 4 MoNs." },
+    "ITEM FINDER": { category: "other", description: "Triple the chance of item drops from MoNs and the environment." }
+};
+
+const heldItemList = Object.keys(heldItemData);
 const types = ["Fireborn","Atlantian","Overgrowth","Whimsical","Nightwatch","Mystic","Dragoon","Ironclad","Brawler","Normal"];
 const gradeMap = {'S': 1.0, 'A': 0.9, 'B': 0.85, 'C': 0.8, 'D': 0.75};
 
