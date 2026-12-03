@@ -1503,6 +1503,8 @@ function injectDamageCalcStyles() {
         border: 1px solid;
     }
     .btn-poison:hover, .btn-burn:hover { opacity: 0.8; }
+    .status-row { display: flex; gap: 6px; align-items: stretch; }
+    .status-row .status-ticks { width: 52px; flex: 0 0 52px; padding: 4px; text-align: center; }
 
     .btn-poison {
         background: #874185;
@@ -1622,8 +1624,14 @@ function createDamageCalcZone() {
         <label>MODIFIERS</label>
         <button type="button" class="toggle-btn" id="dmg-crit" onclick="toggleModBtn('dmg-crit')">Force Crit</button>
         <button type="button" class="toggle-btn" id="dmg-shieldripper" onclick="toggleModBtn('dmg-shieldripper')">Shield Ripper</button>
-        <button type="button" class="btn-poison" onclick="calculateStatusDamage('poison')">POISON DMG</button>
-        <button type="button" class="btn-burn" onclick="calculateStatusDamage('burn')">BURN DMG</button>
+        <div class="status-row">
+            <button type="button" class="btn-poison" onclick="calculateStatusDamage('poison')">POISON DMG</button>
+            <select id="dmg-poison-ticks" class="status-ticks" title="Poison ticks" onchange="calculateStatusDamage('poison')"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+        </div>
+        <div class="status-row">
+            <button type="button" class="btn-burn" onclick="calculateStatusDamage('burn')">BURN DMG</button>
+            <select id="dmg-burn-ticks" class="status-ticks" title="Burn ticks" onchange="calculateStatusDamage('burn')"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+        </div>
     </div>
     <div class="dmg-col">
         <label>&nbsp;</label>
@@ -2098,8 +2106,12 @@ function calculateStatusDamage(kind) {
     const atkPassives = getSlotPassives(atkNum);
     const extraTriggers = getStatusExtraTriggers(atkPassives, kind);
 
+    const ticksInput = document.getElementById(`dmg-${kind}-ticks`);
+    const ticks = parseInt(ticksInput?.value, 10) || 1;
+
     const perTick = Math.max(1, Math.round(maxHP * 0.1));
-    const triggers = 1 + extraTriggers;
+    const triggersPerTick = 1 + extraTriggers;
+    const triggers = ticks * triggersPerTick;
     const total = perTick * triggers;
 
     const killChance = total >= currentHP ? 100 : 0;
@@ -2110,7 +2122,7 @@ function calculateStatusDamage(kind) {
 
     resultDiv.innerHTML = `
         <span class="dmg-result-value" style="color:${color};"><strong>${total}</strong></span> ${label} damage
-        <br><span style="font-size:15px;">${perTick}/tick &times; ${triggers} trigger${triggers > 1 ? 's' : ''}${extraTriggers > 0 ? ` (MAX ${label} active)` : ''}</span>
+        <br><span style="font-size:15px;">${perTick}/hit &times; ${ticks} tick${ticks > 1 ? 's' : ''}${extraTriggers > 0 ? ` &times; ${triggersPerTick} (MAX ${label} active)` : ''} = ${triggers} hit${triggers > 1 ? 's' : ''}</span>
         <br><span style="font-size:15px;">${pct}% of max HP</span>
         <br><span style="font-size:15px;">Kill chance: ${killChance}%</span>
     `;
