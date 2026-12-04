@@ -1356,6 +1356,7 @@ const passiveEffects= {
     "AUTO FLARE":     { extraTriggersByMoveNameIncludes: { "FLARE": 2 } },
     "METALSMITH":     { extraTriggersByMoveNameIncludes: { "HAMMER": 2 } },
     "MORE SPORE":     { extraTriggersByMoveNameIncludes: { "SPORES": 2 } },
+    "WILD HEART":     { extraTriggersByTarget: { "RANDOM ENEMY": 1 } },
     "SHARP TEETH":    { powerBonusByMoveNameIncludes: { "BITE": 50 } },
     "HEAVY PUNCHER":  { damagePercentByMoveNameIncludes: { "PUNCH": 20 } },
     "DRENCH":         { damagePercentByTypeAndTarget: { type: "Atlantian", target: "ALL ENEMIES", percent: 15 } },
@@ -1836,6 +1837,11 @@ function computeAttackerPassiveModifiers(passiveNames, moveObj, moveName, moveTy
         if (eff.extraTriggersByMoveNameIncludes) {
             Object.entries(eff.extraTriggersByMoveNameIncludes).forEach(([key, val]) => {
                 if (upperMoveName.includes(key)) extraTriggers += val;
+            });
+        }
+        if (eff.extraTriggersByTarget) {
+            Object.entries(eff.extraTriggersByTarget).forEach(([key, val]) => {
+                if ((moveObj.target || '').toUpperCase().includes(key)) extraTriggers += val;
             });
         }
         if (eff.damagePercentByMoveNameIncludes) {
