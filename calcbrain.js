@@ -62,14 +62,14 @@ const moveData = {
         ],
         "T3": [
             { name: "CLOBBER", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Random Enemy", tag: null, cd: 3, effect: "25% Chance to STUN 1." },
-            { name: "EXPLODE", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "All Enemies", tag: null, cd: 3, effect: "User faints." }
+            { name: "EXPLODE", pm: "P", type: "Damage", power: 150, trigger: 1, scale: "ATK", target: "All Enemies", tag: null, cd: 3, effect: "User faints." }
         ]
     },
     "Fireborn": {
         "T0": [
             { name: "METEOR", pm: "M", type: "Damage", power: 15, trigger: 3, scale: "MAG", target: "Random Enemy", tag: null, cd: 1, effect: "25% Chance to BURN 2." },
             { name: "FIREBALL", pm: "M", type: "Damage", power: 30, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 1, effect: "100% Chance to spawn 1 SUNLIGHT." },
-            { name: "SCORCH", pm: "P", type: "Damage", power: 40, trigger: 1, scale: "ATK", target: "Front Enemies", tag: null, cd: 1, effect: "50% Chance to BURN 2." }
+            { name: "SCORCH", pm: "P", type: "Damage", power: 40, trigger: 1, scale: "ATK", target: "Front Enemies", tag: null, cd: 1, effect: "50% Chance to BURN 2. 100% Chance to remove all BUFFS." }
         ],
         "T1": [
             { name: "HEAT SHIELD", pm: "M", type: "Shield", power: 20, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 2, effect: "100% Chance to RES UP 2." },
@@ -86,9 +86,9 @@ const moveData = {
             { name: "FIRE TOWER", pm: "M", type: "Damage", power: 80, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: "50% Chance to BURN 2. 50% Chance to RES BREAK 2." }
         ],
         "T3": [
-            { name: "VOLCANO", pm: "P", type: "Damage", power: 120, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null },
+            { name: "VOLCANO", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null },
             { name: "FIERY REIGN", pm: "M", type: "Damage", power: 30, trigger: 4, scale: "MAG", target: "Random Enemy", tag: null, cd: 3, effect: "75% Chance to BURN 3." },
-            { name: "FIRE BEAM", pm: "M", type: "Damage", power: 110, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: "CONSUME SUNLIGHT: Increase power by 50." }
+            { name: "FIRE BEAM", pm: "M", type: "Damage", power: 100, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: "CONSUME SUNLIGHT: Increase power by 50." }
         ]
     },
     "Atlantian": {
@@ -100,7 +100,7 @@ const moveData = {
         ],
         "T1": [
             { name: "WHIRL", pm: "M", type: "Damage", power: 20, trigger: 3, scale: "MAG", target: "Random Enemy", tag: null, cd: 2, effect: "100% Chance to remove 1 BUFF." },
-            { name: "AQUALUNG", pm: "P", type: "Damage", power: 35, trigger: 1, scale: "ATK", target: "All Enemies", tag: null, cd: 2, effect: null },
+            { name: "AQUALUNG", pm: "P", type: "Damage", power: 35, trigger: 1, scale: "ATK", target: "All Enemies", tag: null, cd: 2, effect: "100% Chance to remove all BUFFS." },
             { name: "SKY CANNON", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Random Enemy", tag: "[Cannon]", cd: 2, effect: "100% Chance to SHUFFLE." },
             { name: "LIGHT RAIN", pm: "M", type: "Heal", power: 20, trigger: 4, scale: "MAG", target: "Random Ally", tag: null, cd: 2, effect: "50% Chance to REGEN 2." }
         ],
@@ -113,10 +113,10 @@ const moveData = {
         ],
         "T3": [
             { name: "MAELSTROM", pm: "M", type: "Damage", power: 60, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 3, effect: "50% Chance to spawn 1 SHELL." },
-            { name: "STEAM SHOOT", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "CONSUME SUNLIGHT: Increase power by 50." },
-            { name: "JUSTICE PUNCH", pm: "P", type: "Damage", power: 120, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Punch]", cd: 3, effect: null },
+            { name: "STEAM SHOOT", pm: "P", type: "Damage", power: 90, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "CONSUME SUNLIGHT: Increase power by 50." },
+            { name: "JUSTICE PUNCH", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Punch]", cd: 3, effect: null },
             { name: "BLIZZARD LANCE", pm: "P", type: "Damage", power: 60, trigger: 2, scale: "ATK", target: "Single Enemy", tag: "[Lance]", cd: 3, effect: "100% Chance to remove ALL BUFFS." },
-            { name: "BLIZZARD BEAM", pm: "M", type: "Damage", power: 120, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null }
+            { name: "BLIZZARD BEAM", pm: "M", type: "Damage", power: 110, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null }
         ]
     },
     "Overgrowth": {
@@ -135,12 +135,12 @@ const moveData = {
         "T2": [
             { name: "ENDLESS VINES", pm: "P", type: "Damage", power: 40, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "CONSUME LEAF: Increase trigger count by 2." },
             { name: "WOODLAND STEP", pm: "M", type: "Shield", power: 50, trigger: 1, scale: "RES", target: "Single Ally", tag: null, cd: 2, effect: "100% Chance to SWAP." },
-            { name: "LEAF STORM", pm: "M", type: "Damage", power: 35, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "25% Chance to spawn 1 LEAF." },
+            { name: "LEAF STORM", pm: "M", type: "Damage", power: 35, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "25% Chance to spawn 1 LEAF. 100% Chance to remove all BUFFS." },
             { name: "WILD WIND", pm: "M", type: "Damage", power: 80, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: "50% Chance to SHUFFLE." }
         ],
         "T3": [
-            { name: "LEAF BEAM", pm: "M", type: "Damage", power: 110, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: "CONSUME LEAF: Increase power by 50." },
-            { name: "CACTUS BASH", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "DEF", target: "Single Enemy", tag: null, cd: 3, effect: "100% Chance to remove all BUFFS." },
+            { name: "LEAF BEAM", pm: "M", type: "Damage", power: 100, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: "CONSUME LEAF: Increase power by 50." },
+            { name: "CACTUS BASH", pm: "P", type: "Damage", power: 90, trigger: 1, scale: "DEF", target: "Single Enemy", tag: null, cd: 3, effect: "100% Chance to remove all BUFFS." },
             { name: "HEALING WIND", pm: "M", type: "Heal", power: 30, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "100% Chance to REGEN 3." },
             { name: "WILDGROWTH", pm: "M", type: "Shield", power: 30, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "50% Chance to spawn 2 LEAF." }
         ]
@@ -161,13 +161,13 @@ const moveData = {
             { name: "POCO SONG", pm: "M", type: "Shield", power: 30, trigger: 1, scale: "MAG", target: "All Allies", tag: "[Song]", cd: 2, effect: "100% Chance to ATK UP 3. 100% Chance to MAG UP 3." }
         ],
         "T2": [
-            { name: "THUNDERCLAP", pm: "M", type: "Damage", power: 35, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "50% Chance to remove 1 BUFF." },
+            { name: "THUNDERCLAP", pm: "M", type: "Damage", power: 35, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "100% Chance to remove all BUFFS." },
             { name: "ZAP TACKLE", pm: "P", type: "Damage", power: 70, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: "25% Chance to STUN 1." },
-            { name: "LIGHT SHIELD", pm: "P", type: "Shield", power: 70, trigger: 1, scale: "MAG", target: "Single Ally", tag: null, cd: 2, effect: "50% Chance to RES UP 2." }
+            { name: "LIGHT SHIELD", pm: "M", type: "Shield", power: 70, trigger: 1, scale: "MAG", target: "Single Ally", tag: null, cd: 2, effect: "50% Chance to RES UP 2." }
         ],
         "T3": [
             { name: "RADIANCE", pm: "M", type: "Shield", power: 40, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "100% Chance to reduce cooldowns by 1." },
-            { name: "STARLIGHT", pm: "M", type: "Damage", power: 120, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 3, effect: null },
+            { name: "STARLIGHT", pm: "M", type: "Damage", power: 100, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 3, effect: null },
             { name: "LIGHT CANNON", pm: "P", type: "Damage", power: 65, trigger: 2, scale: "ATK", target: "Random Enemy", tag: "[Cannon]", cd: 3, effect: "100% Chance to remove all BUFFS." }
         ]
     },
@@ -184,13 +184,13 @@ const moveData = {
             { name: "POISON CLOUD", pm: "P", type: "Damage", power: 10, trigger: 4, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "100% Chance to POISON 3." }
         ],
         "T2": [
-            { name: "NIGHTMARE", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: "50% Chance to spawn 1 DARKNESS." },
+            { name: "NIGHTMARE", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: "50% Chance to spawn 1 DARKNESS. 100% Chance to remove all BUFFS." },
             { name: "SHADOW AXE", pm: "P", type: "Damage", power: 80, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: null },
             { name: "DARK MATTER", pm: "M", type: "Damage", power: 20, trigger: 2, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "25% Chance to POISON 2. 25% Chance to BLIND 2." }
         ],
         "T3": [
             { name: "OBLIVION", pm: "M", type: "Damage", power: 65, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 3, effect: "CONSUME DARKNESS: Increase power by 35." },
-            { name: "DOOMSDAY", pm: "M", type: "Damage", power: 30, trigger: 3, scale: "MAG", target: "All Enemies", tag: null, cd: 5, effect: "100% Chance to remove 1 BUFF." },
+            { name: "DOOMSDAY", pm: "M", type: "Damage", power: 45, trigger: 2, scale: "MAG", target: "All Enemies", tag: null, cd: 5, effect: "100% Chance to remove 1 BUFF." },
             { name: "DARK CHOMP", pm: "P", type: "Damage", power: 70, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "50% Chance to spawn 1 DARKNESS." }
         ]
     },
@@ -202,7 +202,7 @@ const moveData = {
         "T1": [
             { name: "QUAKE", pm: "P", type: "Damage", power: 15, trigger: 2, scale: "ATK", target: "All Enemies", tag: null, cd: 2, effect: null },
             { name: "BERSERK", pm: "P", type: "Shield", power: 50, trigger: 1, scale: "ATK", target: "Self", tag: null, cd: 2, effect: "100% Chance to ATK UP 3. 100% Chance to HASTE 3." },
-            { name: "BIG BRAWL", pm: "P", type: "Damage", power: 25, trigger: 2, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: null },
+            { name: "BIG BRAWL", pm: "P", type: "Damage", power: 25, trigger: 2, scale: "ATK", target: "Front Enemies", tag: null, cd: 2, effect: "100% Chance to remove all BUFFS." },
             { name: "TANTRUM", pm: "P", type: "Damage", power: 35, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: null }
         ],
         "T2": [
@@ -213,8 +213,8 @@ const moveData = {
         ],
         "T3": [
             { name: "SNEAKY STRIKES", pm: "P", type: "Damage", power: 30, trigger: 2, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "CONSUME DARKNESS: Increase trigger count by 3." },
-            { name: "RECKLESS PUNCH", pm: "P", type: "Damage", power: 130, trigger: 1, scale: "ATK", target: "Random Enemy", tag: "[Punch]", cd: 3, effect: "100% Chance to DEF BREAK 2." },
-            { name: "TERRA CRUSH", pm: "P", type: "Damage", power: 120, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null },
+            { name: "RECKLESS PUNCH", pm: "P", type: "Damage", power: 110, trigger: 1, scale: "ATK", target: "Random Enemy", tag: "[Punch]", cd: 3, effect: "100% Chance to DEF BREAK 2." },
+            { name: "TERRA CRUSH", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null },
             { name: "SEISMIC PULSE", pm: "M", type: "Damage", power: 35, trigger: 2, scale: "MAG", target: "All Enemies", tag: null, cd: 3, effect: null }
         ]
     },
@@ -234,10 +234,10 @@ const moveData = {
             { name: "SKYDIVE", pm: "P", type: "Damage", power: 80, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: null },
             { name: "WYRMFLARE", pm: "M", type: "Damage", power: 80, trigger: 1, scale: "MAG", target: "Single Enemy", tag: null, cd: 2, effect: null },
             { name: "DRACO BITE", pm: "P", type: "Damage", power: 70, trigger: 1, scale: "ATK", target: "Single Enemy", tag: "[Bite]", cd: 2, effect: "100% Chance to remove all BUFFS." },
-            { name: "SPIKY TAIL", pm: "P", type: "Damage", power: 50, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "100% Chance to DEF BREAK 2." }
+            { name: "SPIKY TAIL", pm: "P", type: "Damage", power: 50, trigger: 2, scale: "ATK", target: "Random Enemy", tag: null, cd: 2, effect: "100% Chance to DEF BREAK 2. 100% Chance to remove all BUFFS." }
         ],
         "T3": [
-            { name: "DRAGON BEAM", pm: "M", type: "Damage", power: 120, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null },
+            { name: "DRAGON BEAM", pm: "M", type: "Damage", power: 110, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null },
             { name: "CRUSHING JAWS", pm: "P", type: "Damage", power: 40, trigger: 3, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "100% Chance to remove 1 enemy token." }
         ]
     },
@@ -262,10 +262,10 @@ const moveData = {
             { name: "ARCANA", pm: "M", type: "Damage", power: 45, trigger: 1, scale: "MAG", target: "All Enemies", tag: null, cd: 2, effect: "50% Chance to apply RES BREAK 2." }
         ],
         "T3": [
-            { name: "LUSTER BEAM", pm: "M", type: "Damage", power: 120, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null },
-            { name: "GRAND AURA", pm: "M", type: "Shield", power: 60, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "100% Chance to gain 1 random BUFF." },
+            { name: "LUSTER BEAM", pm: "M", type: "Damage", power: 110, trigger: 1, scale: "MAG", target: "Single Enemy", tag: "[Beam]", cd: 3, effect: null },
+            { name: "GRAND AURA", pm: "M", type: "Shield", power: 50, trigger: 1, scale: "MAG", target: "All Allies", tag: null, cd: 3, effect: "100% Chance to gain 1 random BUFF." },
             { name: "LIGHT SONG", pm: "M", type: "Heal", power: 20, trigger: 1, scale: "MAG", target: "All Allies", tag: "[Song]", cd: 3, effect: "Reduce target's cooldowns by 1." },
-            { name: "DARK SONG", pm: "M", type: "Damage", power: 20, trigger: 1, scale: "MAG", target: "All Enemies", tag: "[Song]", cd: 3, effect: "Increase target's cooldowns by 1." }
+            { name: "DARK SONG", pm: "M", type: "Damage", power: 20, trigger: 1, scale: "MAG", target: "All Enemies", tag: "[Song]", cd: 3, effect: "50% Chance to SILENCE 1." }
         ]
     },
     "Ironclad": {
@@ -283,11 +283,11 @@ const moveData = {
         "T2": [
             { name: "BULWARK", pm: "P", type: "Shield", power: 50, trigger: 1, scale: "DEF", target: "Front Allies", tag: null, cd: 2, effect: "50% Chance to RES UP 2." },
             { name: "SKEWER", pm: "P", type: "Damage", power: 70, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 2, effect: "100% Chance to remove 1 enemy token." },
-            { name: "METAL BALL", pm: "P", type: "Damage", power: 90, trigger: 1, scale: "DEF", target: "Single Enemy", tag: null, cd: 2, effect: null }
+            { name: "METAL BALL", pm: "P", type: "Damage", power: 85, trigger: 1, scale: "DEF", target: "Single Enemy", tag: null, cd: 2, effect: null }
         ],
         "T3": [
-            { name: "TITAN BASH", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "100% Chance to DEF BREAK 5." },
-            { name: "STEEL BLADE", pm: "P", type: "Damage", power: 120, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null }
+            { name: "TITAN BASH", pm: "P", type: "Damage", power: 90, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: "100% Chance to DEF BREAK 5." },
+            { name: "STEEL BLADE", pm: "P", type: "Damage", power: 100, trigger: 1, scale: "ATK", target: "Single Enemy", tag: null, cd: 3, effect: null }
         ]
     }
 };
@@ -615,7 +615,7 @@ const passiveData = {
 const vibes = ["Playful (MAG+/ATK-)", "Lazy (DEF+/ATK-)", "Humble (RES+/ATK-)", "Suave (SPD+/ATK-)", "Spicy (ATK+/MAG-)", "Somber (DEF+/MAG-)", "Mellow (RES+/MAG-)", "Bouncy (SPD+/MAG-)", "Reckless (ATK+/DEF-)", "Dramatic (MAG+/DEF-)", "Sweet (RES+/DEF-)", "Daring (SPD+/DEF-)", "Wild (ATK+/RES-)", "Goofy (MAG+/RES-)", "Clumsy (DEF+/RES-)", "Anxious (SPD+/RES-)", "Fierce (ATK+/SPD-)", "Zesty (MAG+/SPD-)", "Stalwart (DEF+/SPD-)", "Shy (RES+/SPD-)"];
    
 const heldItemData = {
-    "PLUMBERRY": { category: "combat", description: "TURN START: If HP is below 50%, heal 15% MAX HP. Once per battle." },
+    "PLUMBERRY": { category: "combat", description: "TURN START: If HP is at or below 50%, heal 15% MAX HP. Once per battle." },
     "NOCONUT": { category: "combat", description: "BATTLE START: Gain SHIELD equal to 15% MAX HP." },
     "GHOSTBERRY": { category: "combat", description: "BATTLE START: 50% chance to gain EVADE 1." },
     "CARROT": { category: "combat", description: "BATTLE START: 50% chance to gain REGEN 3." },
@@ -627,30 +627,77 @@ const heldItemData = {
     "POTATO": { category: "combat", description: "BATTLE START: 50% chance to gain ATK UP 2." },
     "BROCKLY": { category: "combat", description: "BATTLE START: 50% chance to gain HEXPROOF 2." },
     "TURNOP": { category: "combat", description: "BATTLE START: 50% chance to gain INVINCIBLE 1." },
-    "CRYSTAL HORN": { category: "combat", description: "Physical moves deal 15% more damage." },
-    "DRAGON SCALE": { category: "combat", description: "Increase CRIT CHANCE by 15%." },
-    "LIGHTNING SHROOM": { category: "combat", description: "ON ATTACK: 20% chance to apply STUN 1." },
-    "TIME SHARD": { category: "combat", description: "TURN START: Reduce this MoN's move cooldowns by 1." },
-    "MAGE HAT": { category: "combat", description: "Magical moves deal 15% more damage." },
+    "FEATHER": { category: "combat", description: "Increase EVASION by 15% while in the BACK." },
+    "TUFT OF FUR": { category: "combat", description: "Take 5% less damage while in the FRONT." },
+    "METAL PIECE": { category: "combat", description: "This MoN's IRONCLAD moves also give it SHIELD equal to 5% MAX HP." },
+    "ECTOPLASM": { category: "combat", description: "This MoN's NIGHTWATCH and MYSTIC moves deal 15% more damage." },
+    "CRYSTAL HORN": { category: "combat", description: "This MoN's physical moves deal 15% more damage." },
+    "DRAGON SCALE": { category: "combat", description: "While in the FRONT increase CRIT CHANCE by 20%." },
+    "LIGHTNING SHROOM": { category: "combat", description: "This MoN's WHIMSICAL moves have a 10% chance to apply STUN 1." },
+    "VENOM FANG": { category: "combat", description: "This MoN's NIGHTWATCH moves have a 50% chance to apply POISON 2." },
+    "TIDE PEARL": { category: "combat", description: "This MoN's ATLANTIAN moves also heal all allies for 15% of this MoN's MAG." },
+    "IRON BARK": { category: "combat", description: "BATTLE START: Gain SHIELD equal to 10% MAX HP." },
+    "WILD MOSS": { category: "combat", description: "TURN START: Remove all debuffs from this MoN." },
+    "WAR PAINT": { category: "combat", description: "While at or below 50% HP, this MoN's moves deal 30% more damage." },
+    "MYSTERY SKULL": { category: "combat", description: "BATTLE START: 50% chance to apply DEF BREAK 2 or RES BREAK 2 to each enemy." },
+    "SMOOTH SHELL": { category: "combat", description: "TURN START: 30% chance to spawn 1 SHELL token." },
+    "PEBBLES": { category: "combat", description: "ON DAMAGED: Gain SHIELD equal to 5% MAX HP." },
+    "SPIKY URCHIN": { category: "combat", description: "ON DAMAGED: Apply POISON 2 to the attacker." },
+    "MAGE HAT": { category: "combat", description: "This MoN's magical moves deal 15% more damage." },
     "BALL OF FIRE": { category: "combat", description: "ON ATTACK: 50% chance to apply BURN 2." },
+    "FLAMBERGE": { category: "combat", description: "(FIREBORN MoN only) This MoN's moves that target RANDOM ENEMY apply BURN 5 and RES BREAK 5." },
+    "ICICLE": { category: "combat", description: "(ATLANTIAN MoN only) This MoN's moves that target ALL ENEMIES have a 15% chance to STUN 1." },
+    "WHITE LOTUS": { category: "combat", description: "(OVERGROWTH MoN only) This MoN's DAMAGE moves also shield allies for 5% of their MAX HP." },
+    "PENDULUM": { category: "combat", description: "(WHIMSICAL MoN only) If this MoN would faint, set HP to 1 instead. Once per battle." },
+    "ANIMA": { category: "combat", description: "(NIGHTWATCH MoN only) This MoN's moves that target SINGLE ENEMY also hit the MoN behind its target." },
+    "HEROIC SASH": { category: "combat", description: "(BRAWLER MoN only) While in the FRONT, this MoN can't take more than 40% of its MAX HP as damage." },
+    "BOMB": { category: "combat", description: "(DRAGOON MoN only) This MoN's DAMAGE moves with 2 triggers or more also remove all buffs." },
+    "RIBBON": { category: "combat", description: "(MYSTIC MoN only) BATTLE START: Gain REGEN 99. This MoN cannot be debuffed." },
+    "CLAYMORE": { category: "combat", description: "(IRONCLAD MoN only) Increase this MoN's crit chance by 50%." },
+    "TIME SHARD": { category: "combat", description: "TURN START: Reduce this MoN's move cooldowns by 1." },
     "VIBE CHARM": { category: "other", description: "BREEDING: If a parent holds this, the egg gets that parent's VIBE." },
     "ABILITY CHARM": { category: "other", description: "BREEDING: If a parent holds this, the egg gets that parent's first passive." },
     "EXP STAR": { category: "other", description: "This MoN gains double EXP from battles." },
-    "SPARKLY BALLOON": { category: "other", description: "Double the chance of finding SPARKLY MoNs." },
     "MoN MAGNET": { category: "other", description: "Wild encounters always have 4 MoNs." },
-    "ITEM FINDER": { category: "other", description: "Triple the chance of item drops from MoNs and the environment." }
+    "ITEM FINDER": { category: "other", description: "Double the chance of item drops from MoNs and the environment." },
+    "CANDY STONE": { category: "other", description: "Items dropped from MoNs have a 25% chance to turn into GUMDROP or LOLLIPOP." },
+    "CHAMPION RING": { category: "combat", description: "BATTLE START: Gain INVINCIBLE 99." },
+    "SPARKLY BALLOON": { category: "other", description: "Double the chance of SPARKLY MoNs appearing." }
 };
 
 const heldItemList = Object.keys(heldItemData);
 
 // Held item effects the damage calc applies automatically. Items with a
-// 50% BATTLE START chance (POTATO, EGGPLANT, CABBAGE, etc.) are not applied
-// automatically; use the matching status toggles instead.
+// chance to trigger (POTATO, EGGPLANT, CABBAGE, etc.) are not applied; use
+// the matching status toggles instead. Optional conditions:
+//   holderHouse - only works when the holder is that house
+//   position    - only works in that position ("Front" / "Back")
+//   moveHouses  - only works on moves of those houses
+//   maxHpPercent - only works while the holder is at or below that HP%
 const heldItemEffects = {
     "CRYSTAL HORN": { physicalDamagePercent: 15 },
     "MAGE HAT":     { magicalDamagePercent: 15 },
-    "DRAGON SCALE": { critChanceBonus: 15 }
+    "ECTOPLASM":    { damagePercent: 15, moveHouses: ["Nightwatch", "Mystic"] },
+    "WAR PAINT":    { damagePercent: 30, maxHpPercent: 50 },
+    "DRAGON SCALE": { critChanceBonus: 20, position: "Front" },
+    "CLAYMORE":     { critChanceBonus: 50, holderHouse: "Ironclad" },
+    "TUFT OF FUR":  { damageTakenPercent: 5, position: "Front" },
+    "HEROIC SASH":  { hitCapPercentMaxHp: 40, holderHouse: "Brawler", position: "Front" }
 };
+
+// Effects of the item held in a slot, or {} if its house/position
+// requirement isn't met.
+function getActiveItemEffects(num) {
+    const eff = heldItemEffects[getSlotItem(num)];
+    if (!eff) return {};
+    if (eff.holderHouse && !getSlotTypes(num).includes(eff.holderHouse)) return {};
+    if (eff.position && eff.position !== getSlotPosition(num)) return {};
+    return eff;
+}
+
+function getSlotPosition(num) {
+    return document.getElementById(`position-${num}`)?.value || "Front";
+}
 
 function getSlotItem(num) {
     return document.getElementById(`itemSelect-${num}`)?.value || "";
@@ -1350,25 +1397,26 @@ const passiveEffects= {
     "LIMIT BREAK":    { powerBonusAllDamage: 20 },
     "ELECTRIFY":      { powerBonusByMove: { "BOLT": 30 } },
     "AUTO BOLT":      { extraTriggersByMove: { "BOLT": 1 } },
-    "LANCER":         { extraTriggersByMoveNameIncludes: { "LANCE": 1 } },
-    "CANNONEER":      { extraTriggersByMoveNameIncludes: { "CANNON": 1 } },
-    "GHOSTLY":        { extraTriggersByMoveNameIncludes: { "GHOST BREATH": 2 } },
-    "AUTO FLARE":     { extraTriggersByMoveNameIncludes: { "FLARE": 2 } },
-    "METALSMITH":     { extraTriggersByMoveNameIncludes: { "HAMMER": 2 } },
-    "MORE SPORE":     { extraTriggersByMoveNameIncludes: { "SPORES": 2 } },
+    "LANCER":         { extraTriggersByTag: { "[Lance]": 1 } },
+    "CANNONEER":      { extraTriggersByTag: { "[Cannon]": 1 } },
+    "GHOSTLY":        { extraTriggersByTag: { "[GhostBreath]": 2 } },
+    "AUTO FLARE":     { extraTriggersByTag: { "[Flare]": 2 } },
+    "METALSMITH":     { extraTriggersByTag: { "[Hammer]": 2 } },
+    "MORE SPORE":     { extraTriggersByTag: { "[Spores]": 2 } },
     "WILD HEART":     { extraTriggersByTarget: { "RANDOM ENEMY": 1 } },
-    "SHARP TEETH":    { powerBonusByMoveNameIncludes: { "BITE": 50 } },
-    "HEAVY PUNCHER":  { damagePercentByMoveNameIncludes: { "PUNCH": 20 } },
+    "SHARP TEETH":    { powerBonusByTag: { "[Bite]": 50 } },
+    "HEAVY PUNCHER":  { damagePercentByTag: { "[Punch]": 20 } },
     "DRENCH":         { damagePercentByTypeAndTarget: { type: "Atlantian", target: "ALL ENEMIES", percent: 15 } },
     "DRAGON EYE":     { critChanceBonusByType: { "Dragoon": 25 } },
     "CRITICAL EYE":   { critChanceBonusByTarget: { "RANDOM ENEMY": 25 } },
     "SOUL BLASTER":   { forceScaleStat: "RES" },
     "BLUBBER":        { damageTakenPercent: 10 },
-    "CHUBBY":         { damageTakenPercentConditional: { percent: 15, requiresHpAbove: 50 } },
+    "CHUBBY":         { damageTakenPercentConditional: { percent: 15, requiresHpAtLeast: 50 } },
     "MIGHTY FLUFF":   { hpMultiplier: 2 },
     "BIG HEART":      { hpMultiplierAdd: 0.2 },
     "MAX BURN":       { extraTriggersByBurn: 1 },
-    "MAX POISON":     { extraTriggersByPoison: 1 }
+    "MAX POISON":     { extraTriggersByPoison: 1 },
+    "BERSERKER":      { damageByMissingHp: true }
 };
 // Moves with a CONSUME effect, keyed by move name (uppercase).
 // powerAdd / extraTriggers apply directly to the damage formula.
@@ -1389,20 +1437,21 @@ const CONSUME_TOKEN_MOVES = {
 // selections above. STAT_BUFFS/STAT_BREAKS drive both the button list and
 // the multiplier math; SHELL is handled separately as a stacking dropdown.
 const STAT_BUFFS = [
-    { key: 'atkUp',  stat: 'ATK', label: 'ATK UP',  desc: 'Increase ATK by 25%.' },
-    { key: 'magUp',  stat: 'MAG', label: 'MAG UP',  desc: 'Increase MAG by 25%.' },
-    { key: 'defUp',  stat: 'DEF', label: 'DEF UP',  desc: 'Increase DEF by 25%.' },
-    { key: 'resUp',  stat: 'RES', label: 'RES UP',  desc: 'Increase RES by 25%.' },
-    { key: 'haste',  stat: 'SPD', label: 'HASTE',   desc: 'Increase SPD by 25%.' }
+    { key: 'atkUp',  stat: 'ATK', label: 'ATK UP',  desc: 'Increase ATK by 50%.' },
+    { key: 'magUp',  stat: 'MAG', label: 'MAG UP',  desc: 'Increase MAG by 50%.' },
+    { key: 'defUp',  stat: 'DEF', label: 'DEF UP',  desc: 'Increase DEF by 50%.' },
+    { key: 'resUp',  stat: 'RES', label: 'RES UP',  desc: 'Increase RES by 50%.' },
+    { key: 'haste',  stat: 'SPD', label: 'HASTE',   desc: 'Increase SPD by 50%.' }
 ];
 const STAT_BREAKS = [
-    { key: 'atkBreak', stat: 'ATK', label: 'ATK BREAK', desc: 'Decrease ATK by 25%.' },
-    { key: 'magBreak', stat: 'MAG', label: 'MAG BREAK', desc: 'Decrease MAG by 25%.' },
-    { key: 'defBreak', stat: 'DEF', label: 'DEF BREAK', desc: 'Decrease DEF by 25%.' },
-    { key: 'resBreak', stat: 'RES', label: 'RES BREAK', desc: 'Decrease RES by 25%.' },
-    { key: 'slow',     stat: 'SPD', label: 'SLOW',      desc: 'Decrease SPD by 25%.' }
+    { key: 'atkBreak', stat: 'ATK', label: 'ATK BREAK', desc: 'Decrease ATK by 50%.' },
+    { key: 'magBreak', stat: 'MAG', label: 'MAG BREAK', desc: 'Decrease MAG by 50%.' },
+    { key: 'defBreak', stat: 'DEF', label: 'DEF BREAK', desc: 'Decrease DEF by 50%.' },
+    { key: 'resBreak', stat: 'RES', label: 'RES BREAK', desc: 'Decrease RES by 50%.' },
+    { key: 'slow',     stat: 'SPD', label: 'SLOW',      desc: 'Decrease SPD by 50%.' }
 ];
-const SHELL_MAX_STACKS = 25; // 25 x 2% = 50% cap
+const BASE_CRIT_CHANCE = 10; // every mon's crit chance before passives and items
+const SHELL_MAX_STACKS = 45; // 45 x 2% = 90% cap (game clamps damage at x0.1)
 
 function freshStatusState() {
     const s = { shell: 0 };
@@ -1541,9 +1590,14 @@ function buildStatusButtonsHTML(num) {
     const buffButtons = STAT_BUFFS.map(s => statusButtonHTML(num, s)).join('');
     const breakButtons = STAT_BREAKS.map(s => statusButtonHTML(num, s)).join('');
     return `
+        <label class="dmg-status-shell-label">POSITION</label>
+        <select id="position-${num}" class="shell-select" onchange="calculateDamage()">
+            <option value="Front">Front</option>
+            <option value="Back">Back</option>
+        </select>
         ${buffButtons}
         ${breakButtons}
-        <label class="dmg-status-shell-label">SHELL (dmg reduction, max 50%)</label>
+        <label class="dmg-status-shell-label">SHELL tokens (-2% dmg each, max 90%)</label>
         <select id="shell-${num}" class="shell-select" onchange="onShellChange(${num})">
             ${buildShellOptions(num)}
         </select>
@@ -1581,16 +1635,16 @@ function isModBtnActive(id) {
 }
 
 // Returns the ATK/MAG/DEF/RES/SPD multipliers (from UP + BREAK toggles)
-// and the SHELL damage-reduction% for a given slot.
+// and the SHELL token count for a given slot.
 function getStatusModifiersForSlot(num) {
     const s = slotStatusState[num] || freshStatusState();
     return {
-        ATK: (s.atkUp ? 1.25 : 1) * (s.atkBreak ? 0.75 : 1),
-        MAG: (s.magUp ? 1.25 : 1) * (s.magBreak ? 0.75 : 1),
-        DEF: (s.defUp ? 1.25 : 1) * (s.defBreak ? 0.75 : 1),
-        RES: (s.resUp ? 1.25 : 1) * (s.resBreak ? 0.75 : 1),
-        SPD: (s.haste ? 1.25 : 1) * (s.slow ? 0.75 : 1),
-        shellPercent: (s.shell || 0) * 2
+        ATK: (s.atkUp ? 1.5 : 1) * (s.atkBreak ? 0.5 : 1),
+        MAG: (s.magUp ? 1.5 : 1) * (s.magBreak ? 0.5 : 1),
+        DEF: (s.defUp ? 1.5 : 1) * (s.defBreak ? 0.5 : 1),
+        RES: (s.resUp ? 1.5 : 1) * (s.resBreak ? 0.5 : 1),
+        SPD: (s.haste ? 1.5 : 1) * (s.slow ? 0.5 : 1),
+        shellTokens: s.shell || 0
     };
 }
 
@@ -1610,6 +1664,8 @@ function createDamageCalcZone() {
         <select id="dmg-move" onchange="calculateDamage()">
             <option value="">No moves set</option>
         </select>
+        <label>Attacker HP <button type="button" class="btn-mini" onclick="syncAttackerHP(); calculateDamage()">Sync Max HP</button></label>
+        <input type="number" id="dmg-atkhp" value="0" min="0" title="Used by BERSERKER and WAR PAINT" onchange="calculateDamage()">
         <button type="button" class="toggle-btn" id="dmg-consume" onclick="toggleModBtn('dmg-consume')">Consume Token</button>
     </div>
     <div class="dmg-col">
@@ -1628,10 +1684,12 @@ function createDamageCalcZone() {
         <div class="status-row">
             <button type="button" class="btn-poison" onclick="calculateStatusDamage('poison')">POISON DMG</button>
             <select id="dmg-poison-ticks" class="status-ticks" title="Poison ticks" onchange="calculateStatusDamage('poison')"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+            <select id="dmg-poison-allies" class="status-ticks" title="Other living mons on the attacker's side with MAX POISON (each adds +1 hit per tick)" onchange="calculateStatusDamage('poison')"><option value="0">+0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option></select>
         </div>
         <div class="status-row">
             <button type="button" class="btn-burn" onclick="calculateStatusDamage('burn')">BURN DMG</button>
             <select id="dmg-burn-ticks" class="status-ticks" title="Burn ticks" onchange="calculateStatusDamage('burn')"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+            <select id="dmg-burn-allies" class="status-ticks" title="Other living mons on the attacker's side with MAX BURN (each adds +1 hit per tick)" onchange="calculateStatusDamage('burn')"><option value="0">+0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option></select>
         </div>
     </div>
     <div class="dmg-col">
@@ -1660,6 +1718,7 @@ function createDamageCalcZone() {
 // defender's max HP stat instead of 0.
 function initDamageCalcZone() {
     syncDefenderHP();
+    syncAttackerHP();
     populateDamageMoveList();
 }
 
@@ -1683,6 +1742,7 @@ function populateDamageMoveList() {
 // Called whenever the attacker dropdown changes.
 function onDamageAttackerChange() {
     populateDamageMoveList();
+    syncAttackerHP();
     calculateDamage();
 }
 
@@ -1693,39 +1753,44 @@ function onDamageDefenderChange() {
     calculateDamage();
 }
 
-// Pulls the currently-selected defender's HP stat straight from their
-// finished stat span and drops it into the "Defender HP" field as a raw
-// number (not a percentage). The user can then edit it down to whatever
-// their actual remaining HP is.
+// Max HP for a slot, including HP passives (Mighty Fluff, Big Heart).
+function getSlotMaxHP(num) {
+    const baseHP = getSlotStats(num).HP || 0;
+    let hpMultiplier = 1;
+    getSlotPassives(num).forEach(name => {
+        const eff = passiveEffects[name];
+        if (!eff) return;
+        if (typeof eff.hpMultiplier === 'number') hpMultiplier *= eff.hpMultiplier;
+        if (typeof eff.hpMultiplierAdd === 'number') hpMultiplier *= (1 + eff.hpMultiplierAdd);
+    });
+    return Math.round(baseHP * hpMultiplier);
+}
+
+// Pulls the currently-selected defender's max HP into the "Defender HP"
+// field as a raw number (not a percentage). The user can then edit it down
+// to whatever their actual remaining HP is.
 function syncDefenderHP() {
     const defenderSel = document.getElementById('dmg-defender');
     const input = document.getElementById('dmg-defhp');
     if (!defenderSel || !input) return;
+    input.value = input.dataset.max = getSlotMaxHP(defenderSel.value);
+}
 
-    const baseHP = getSlotStats(defenderSel.value).HP || 0;
+// Fills the "Attacker HP" field (used by BERSERKER and WAR PAINT) with the attacker's max HP.
+function syncAttackerHP() {
+    const attackerSel = document.getElementById('dmg-attacker');
+    const input = document.getElementById('dmg-atkhp');
+    if (!attackerSel || !input) return;
+    input.value = input.dataset.max = getSlotMaxHP(attackerSel.value);
+}
 
-    // ASSUMPTION: getSlotPassives(slotId) returns an array of passive-name strings
-    // for the selected defender. Adjust this line if your actual lookup differs.
-    const passives = (typeof getSlotPassives === 'function')
-        ? (getSlotPassives(defenderSel.value) || [])
-        : [];
-
-    let hpMultiplier = 1;
-
-    for (const passiveName of passives) {
-        const effect = passiveEffects[passiveName];
-        if (!effect) continue;
-
-        if (typeof effect.hpMultiplier === 'number') {
-            hpMultiplier *= effect.hpMultiplier;
-        }
-        if (typeof effect.hpMultiplierAdd === 'number') {
-            hpMultiplier *= (1 + effect.hpMultiplierAdd);
-        }
-    }
-
-    const finalHP = Math.round(baseHP * hpMultiplier);
-    input.value = finalHP;
+// If an HP field is still at full HP but the mon's max HP has changed since
+// (level, growth, passives), refill it. HP the user typed in is left alone.
+function refreshFullHpFields() {
+    const atk = document.getElementById('dmg-atkhp');
+    const def = document.getElementById('dmg-defhp');
+    if (atk && atk.value === (atk.dataset.max || '0')) syncAttackerHP();
+    if (def && def.value === (def.dataset.max || '0')) syncDefenderHP();
 }
 
 // Called from populateSlotDropdowns()/selectMove() so the damage calc
@@ -1747,7 +1812,7 @@ function refreshDamageParticipantsIfNeeded(num) {
     const attackerSel = document.getElementById('dmg-attacker');
     const defenderSel = document.getElementById('dmg-defender');
     if (!attackerSel || !defenderSel) return; // zone not built yet
-    if (attackerSel.value == num) populateDamageMoveList();
+    if (attackerSel.value == num) { populateDamageMoveList(); syncAttackerHP(); }
     if (defenderSel.value == num) syncDefenderHP();
     if (attackerSel.value == num || defenderSel.value == num) calculateDamage();
 }
@@ -1811,7 +1876,11 @@ function computeAttackerPassiveModifiers(passiveNames, moveObj, moveName, moveTy
     let damagePercent = 0;
     let critChanceBonus = 0;
     let forceScaleStat = null;
+    let berserker = false;
     const upperMoveName = (moveName || '').toUpperCase();
+    // The game matches moves by tag (e.g. [Flare]), not by name, so
+    // AUTO FLARE doesn't boost WYRMFLARE.
+    const moveTag = moveObj.tag || '';
 
     passiveNames.forEach(name => {
         const eff = passiveEffects[name];
@@ -1838,6 +1907,15 @@ function computeAttackerPassiveModifiers(passiveNames, moveObj, moveName, moveTy
             Object.entries(eff.extraTriggersByMoveNameIncludes).forEach(([key, val]) => {
                 if (upperMoveName.includes(key)) extraTriggers += val;
             });
+        }
+        if (eff.extraTriggersByTag && eff.extraTriggersByTag[moveTag]) {
+            extraTriggers += eff.extraTriggersByTag[moveTag];
+        }
+        if (eff.powerBonusByTag && eff.powerBonusByTag[moveTag]) {
+            powerAdd += eff.powerBonusByTag[moveTag];
+        }
+        if (eff.damagePercentByTag && eff.damagePercentByTag[moveTag]) {
+            damagePercent += eff.damagePercentByTag[moveTag];
         }
         if (eff.extraTriggersByTarget) {
             Object.entries(eff.extraTriggersByTarget).forEach(([key, val]) => {
@@ -1866,9 +1944,10 @@ function computeAttackerPassiveModifiers(passiveNames, moveObj, moveName, moveTy
         if (eff.forceScaleStat) {
             forceScaleStat = eff.forceScaleStat;
         }
+        if (eff.damageByMissingHp) berserker = true;
     });
 
-    return { powerAdd, extraTriggers, damagePercent, critChanceBonus, forceScaleStat };
+    return { powerAdd, extraTriggers, damagePercent, critChanceBonus, forceScaleStat, berserker };
 }
 
 // Scans a defender's equipped passives and returns a flat damage-taken
@@ -1888,7 +1967,7 @@ function computeDefenderPassiveModifiers(passiveNames, defenderHpPercent) {
         }
         if (eff.damageTakenPercentConditional) {
             const c = eff.damageTakenPercentConditional;
-            if (defenderHpPercent > c.requiresHpAbove) damageTakenPercent += c.percent;
+            if (defenderHpPercent >= c.requiresHpAtLeast) damageTakenPercent += c.percent;
         }
         if (eff.hpMultiplier) {
             hpMultiplier *= eff.hpMultiplier;
@@ -1911,6 +1990,7 @@ function calcOneHitAtRoll(offensiveStat, defensiveStat, movePower, houseMultipli
     dmg *= houseMultiplier;
     dmg *= stabMultiplier;
     dmg *= 1 + (modifiers.bonusDamagePercent / 100);
+    dmg *= modifiers.berserkerMultiplier || 1;
 
     if (modifiers.forceCrit) {
         dmg *= 1.5; // default critDamageMultiplier
@@ -1933,6 +2013,7 @@ function calcOneHitAtRoll(offensiveStat, defensiveStat, movePower, houseMultipli
 function calculateDamage() {
     const resultDiv = document.getElementById('dmg-result');
     if (!resultDiv) return;
+    refreshFullHpFields();
 
     const atkNum = document.getElementById('dmg-attacker').value;
     const defNum = document.getElementById('dmg-defender').value;
@@ -1997,23 +2078,47 @@ function calculateDamage() {
     const defStatusMods = getStatusModifiersForSlot(defNum);
 
     const usedOffKey = atkMods.forceScaleStat || offStatKey;
-    const offensiveStat = (atkStats[usedOffKey] || 0) * (atkStatusMods[usedOffKey] || 1);
-    const defensiveStat = (defStats[defStatKey] || 0) * (defStatusMods[defStatKey] || 1);
+    // Game: stat * 1.5 (UP) / 0.5 (BREAK), rounded, minimum 1.
+    const applyStatMult = (stat, mult) => (mult === 1 ? stat : Math.max(1, Math.round(stat * mult)));
+    const offensiveStat = applyStatMult(atkStats[usedOffKey] || 0, atkStatusMods[usedOffKey] || 1);
+    const defensiveStat = applyStatMult(defStats[defStatKey] || 0, defStatusMods[defStatKey] || 1);
 
     const atkItem = getSlotItem(atkNum);
-    const atkItemEff = heldItemEffects[atkItem] || {};
-    const itemDamagePercent = isMagical
-        ? (atkItemEff.magicalDamagePercent || 0)
-        : (atkItemEff.physicalDamagePercent || 0);
+    const atkItemEff = getActiveItemEffects(atkNum);
+    const atkMaxHP = getSlotMaxHP(atkNum);
+    const atkEntered = parseFloat(document.getElementById('dmg-atkhp')?.value);
+    const atkCurrent = isNaN(atkEntered) ? atkMaxHP : atkEntered;
+    const atkHpPercent = atkMaxHP > 0 ? (atkCurrent / atkMaxHP) * 100 : 100;
+    const atkItemApplies = (!atkItemEff.moveHouses || atkItemEff.moveHouses.includes(moveType))
+        && (!atkItemEff.maxHpPercent || atkHpPercent <= atkItemEff.maxHpPercent);
+    const itemDamagePercent = !atkItemApplies ? 0
+        : (atkItemEff.damagePercent || 0)
+            + ((isMagical ? atkItemEff.magicalDamagePercent : atkItemEff.physicalDamagePercent) || 0);
     const itemCritChance = atkItemEff.critChanceBonus || 0;
+
+    const defItem = getSlotItem(defNum);
+    const defItemEff = getActiveItemEffects(defNum);
+    const itemReductionPercent = defItemEff.damageTakenPercent || 0;
+    // HEROIC SASH: no single hit can deal more than this.
+    const hitCap = defItemEff.hitCapPercentMaxHp
+        ? Math.max(1, Math.floor(defMaxHpStat * defItemEff.hitCapPercentMaxHp / 100))
+        : Infinity;
 
     const manualModifiers = {
         forceCrit: isModBtnActive('dmg-crit'),
         shieldRipper: isModBtnActive('dmg-shieldripper'),
-        reductionPercent: (parseFloat(document.getElementById('dmg-reduction')?.value) || 0) + defMods.damageTakenPercent + defStatusMods.shellPercent,
+        reductionPercent: (parseFloat(document.getElementById('dmg-reduction')?.value) || 0) + defMods.damageTakenPercent + itemReductionPercent,
         bonusDamagePercent: (parseFloat(document.getElementById('dmg-bonus')?.value) || 0) + atkMods.damagePercent + itemDamagePercent,
-        defTokens: parseFloat(document.getElementById('dmg-tokens')?.value) || 0
+        defTokens: defStatusMods.shellTokens,
+        berserkerMultiplier: 1
     };
+
+    // BERSERKER: damage x (1 + fraction of the attacker's HP missing).
+    let berserkerMissing = 0;
+    if (atkMods.berserker) {
+        berserkerMissing = clamp(1 - atkHpPercent / 100, 0, 1);
+        manualModifiers.berserkerMultiplier = 1 + berserkerMissing;
+    }
 
 const consumeActive = isModBtnActive('dmg-consume');
 const consumeData = CONSUME_TOKEN_MOVES[(moveName || '').toUpperCase()];
@@ -2026,8 +2131,8 @@ const hits = (parseInt(moveObj.trigger) || 1) + atkMods.extraTriggers + (consume
     let totalMax = 0;
 
     for (let i = 0; i < hits; i++) {
-        totalMin += calcOneHitAtRoll(offensiveStat, defensiveStat, power, houseMultiplier, stabMultiplier, manualModifiers, 0.9);
-        totalMax += calcOneHitAtRoll(offensiveStat, defensiveStat, power, houseMultiplier, stabMultiplier, manualModifiers, 1.1);
+        totalMin += Math.min(hitCap, calcOneHitAtRoll(offensiveStat, defensiveStat, power, houseMultiplier, stabMultiplier, manualModifiers, 0.9));
+        totalMax += Math.min(hitCap, calcOneHitAtRoll(offensiveStat, defensiveStat, power, houseMultiplier, stabMultiplier, manualModifiers, 1.1));
     }
 
     const defHP = defMaxHpStat;
@@ -2042,7 +2147,7 @@ const hits = (parseInt(moveObj.trigger) || 1) + atkMods.extraTriggers + (consume
     else killChance = ((totalMax - currentHP) / (totalMax - totalMin)) * 100;
     killChance = clamp(killChance, 0, 100);
 
-    const critChance = clamp(atkMods.critChanceBonus + itemCritChance, 0, 100);
+    const critChance = clamp(BASE_CRIT_CHANCE + atkMods.critChanceBonus + itemCritChance, 0, 100);
 
     let effectivenessNote = "Neutral";
     if (houseMultiplier > 1) effectivenessNote = "Super effective";
@@ -2055,8 +2160,11 @@ const hits = (parseInt(moveObj.trigger) || 1) + atkMods.extraTriggers + (consume
         ${hits > 1 ? `<br><span style="font-size:15px;">${hits} hits</span>` : ''}
         ${manualModifiers.forceCrit ? '<br><span style="color:#e74c3c;font-size:15px;">CRIT</span>' : ''}
         <br><span style="font-size:15px;">Kill chance: ${killChance.toFixed(0)}%</span>
-        ${critChance > 0 ? `<br><span style="font-size:15px;">Bonus crit chance: +${critChance}%</span>` : ''}
+        <br><span style="font-size:15px;">Crit chance: ${critChance}%${itemCritChance > 0 ? ` (${atkItem} +${itemCritChance}%)` : ''}</span>
         ${itemDamagePercent > 0 ? `<br><span style="font-size:15px;">${atkItem}: +${itemDamagePercent}% damage</span>` : ''}
+        ${itemReductionPercent > 0 ? `<br><span style="font-size:15px;">${defItem}: ${itemReductionPercent}% less damage taken</span>` : ''}
+        ${hitCap !== Infinity ? `<br><span style="font-size:15px;">${defItem}: max ${hitCap} damage per hit</span>` : ''}
+        ${atkMods.berserker ? `<br><span style="font-size:15px;">BERSERKER: x${manualModifiers.berserkerMultiplier.toFixed(2)} (${(berserkerMissing * 100).toFixed(0)}% HP missing)</span>` : ''}
         <br><span style="font-size:15px;">
             ${moveName} (${moveType || 'Unknown'}) vs ${defTypes.join('/') || 'no type'}
             &mdash; x${houseMultiplier} (${effectivenessNote})${stabMultiplier > 1 ? ' | STAB x1.25' : ''}
@@ -2079,11 +2187,12 @@ function getStatusExtraTriggers(passiveNames, kind) {
 // Click handler for the POISON DMG / BURN DMG buttons.
 // Damage is a flat 10% of the defender's max HP per tick (min 1),
 // matching Mathf.Max(1, Mathf.RoundToInt(mon.maxhp * 0.1f)).
-// Extra triggers come from the ATTACKER's passives (MAX BURN/MAX POISON),
-// since those are what applied the status in the first place.
+// Extra triggers come from MAX BURN/MAX POISON on the attacker's side:
+// the attacker's own passives plus the "+N" teammates dropdown.
 function calculateStatusDamage(kind) {
     const resultDiv = document.getElementById('dmg-result');
     if (!resultDiv) return;
+    refreshFullHpFields();
 
     const atkNum = document.getElementById('dmg-attacker').value;
     const defNum = document.getElementById('dmg-defender').value;
@@ -2110,7 +2219,11 @@ function calculateStatusDamage(kind) {
     const currentHP = isNaN(enteredHP) ? maxHP : enteredHP;
 
     const atkPassives = getSlotPassives(atkNum);
-    const extraTriggers = getStatusExtraTriggers(atkPassives, kind);
+    // Game: +1 hit per tick for EACH living mon on the poisoner's side with
+    // MAX POISON/MAX BURN. The attacker counts itself; the dropdown adds
+    // teammates that aren't in the two calc slots.
+    const allyMaxCount = parseInt(document.getElementById(`dmg-${kind}-allies`)?.value, 10) || 0;
+    const extraTriggers = getStatusExtraTriggers(atkPassives, kind) + allyMaxCount;
 
     const ticksInput = document.getElementById(`dmg-${kind}-ticks`);
     const ticks = parseInt(ticksInput?.value, 10) || 1;
@@ -2128,7 +2241,7 @@ function calculateStatusDamage(kind) {
 
     resultDiv.innerHTML = `
         <span class="dmg-result-value" style="color:${color};"><strong>${total}</strong></span> ${label} damage
-        <br><span style="font-size:15px;">${perTick}/hit &times; ${ticks} tick${ticks > 1 ? 's' : ''}${extraTriggers > 0 ? ` &times; ${triggersPerTick} (MAX ${label} active)` : ''} = ${triggers} hit${triggers > 1 ? 's' : ''}</span>
+        <br><span style="font-size:15px;">${perTick}/hit &times; ${ticks} tick${ticks > 1 ? 's' : ''}${extraTriggers > 0 ? ` &times; ${triggersPerTick} (${extraTriggers} MAX ${label})` : ''} = ${triggers} hit${triggers > 1 ? 's' : ''}</span>
         <br><span style="font-size:15px;">${pct}% of max HP</span>
         <br><span style="font-size:15px;">Kill chance: ${killChance}%</span>
     `;
