@@ -11,7 +11,7 @@
         }
         :root {
             --red: #d15c62; --blue: #4b689f; --purple: #874185; --pink: #DE9996;
-            --black: #342420; --white: #eadfc1; --yellow: #d8bc6a;
+            --black: #342420; --white: #eadfc1; --yellow: #d8bc6a; --green: #6fae5a;
         }
         body { 
             background-color: var(--black); font-family: 'MyConsolas', monospace; 
@@ -40,6 +40,10 @@
         .stat-bar-fill { height: 100%; width: var(--fill, 0%); background: var(--red); transition: width 0.2s ease; }
         
         input, select { background: var(--white); border: 1px solid var(--black); color: var(--black); padding: 8px; font-family: 'MyConsolas', monospace; font-weight: bold; font-size: 14px; box-sizing: border-box; width: 100%; }
+        select.growth option { background: var(--white); }
+        select.growth option:disabled { color: #b5ada0; background: #e6e0d6; }
+        select.growth.open { border: 2px solid var(--green); background: color-mix(in srgb, var(--green) 30%, var(--white)); }
+        select.growth.full { border: 2px solid var(--red); background: color-mix(in srgb, var(--red) 30%, var(--white)); }
         
         .sparkle-checkbox { appearance: none; -webkit-appearance: none; background: var(--white) !important; border: 2px solid var(--black); width: 20px !important; height: 20px !important; cursor: pointer; }
         .sparkle-checkbox:checked { background: var(--yellow) !important; }
