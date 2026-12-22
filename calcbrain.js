@@ -706,6 +706,7 @@ const heldItemEffects = {
     "DRAGON SCALE": { critChanceBonus: 20, position: "Front" },
     "CLAYMORE":     { critChanceBonus: 50, holderHouse: "Ironclad" },
     "TUFT OF FUR":  { damageTakenPercent: 5, position: "Front" },
+    "FEATHER":      { evasionPercent: 15, position: "Back" },
     "HEROIC SASH":  { hitCapPercentMaxHp: 40, holderHouse: "Brawler", position: "Front" }
 };
 
@@ -1641,7 +1642,9 @@ const passiveEffects= {
     "MAX POLLEN":     { extraTriggersByBurn: 1, extraTriggersByPoison: 1 },
     "MAX BURN":       { extraTriggersByBurn: 1 },
     "MAX POISON":     { extraTriggersByPoison: 1 },
-    "BERSERKER":      { damageByMissingHp: true }
+    "BERSERKER":      { damageByMissingHp: true },
+    "PHANTOM":        { evasionWhileBuffed: 15 },
+    "SLIMY SCALES":   { evasionWithRegen: 15 }
 };
 // Moves with a CONSUME effect, keyed by move name (uppercase).
 // powerAdd / extraTriggers apply directly to the damage formula.
@@ -1676,20 +1679,27 @@ const STAT_BUFFS = [
     { key: 'defUp',  stat: 'DEF', label: 'DEF UP',  desc: 'Increase DEF by 50%.' },
     { key: 'resUp',  stat: 'RES', label: 'RES UP',  desc: 'Increase RES by 50%.' },
     { key: 'haste',  stat: 'SPD', label: 'HASTE',   desc: 'Increase SPD by 50%.' },
-    { key: 'otherBuff', label: 'OTHER BUFF', desc: 'Any other buff (HEXPROOF, REGEN, INVINCIBLE...). Only matters for SLIMEY STUFF, which ignores crits while buffed.' }
+    { key: 'regen',  label: 'REGEN',   desc: 'Heal each turn. Turns on SLIMY SCALES (+15% evasion).' },
+    { key: 'evade',  label: 'EVADE',   desc: 'The next attack against this mon misses.' },
+    { key: 'burrow', label: 'BURROW',  desc: 'All enemy attacks against this mon miss.' },
+    { key: 'otherBuff', label: 'OTHER BUFF', desc: 'Any other buff (HEXPROOF, INVINCIBLE...). Counts for PHANTOM (+15% evasion while buffed) and SLIMEY STUFF (ignores crits while buffed).' }
 ];
 const STAT_BREAKS = [
     { key: 'atkBreak', stat: 'ATK', label: 'ATK BREAK', desc: 'Decrease ATK by 50%.' },
     { key: 'magBreak', stat: 'MAG', label: 'MAG BREAK', desc: 'Decrease MAG by 50%.' },
     { key: 'defBreak', stat: 'DEF', label: 'DEF BREAK', desc: 'Decrease DEF by 50%.' },
     { key: 'resBreak', stat: 'RES', label: 'RES BREAK', desc: 'Decrease RES by 50%.' },
-    { key: 'slow',     stat: 'SPD', label: 'SLOW',      desc: 'Decrease SPD by 50%.' }
+    { key: 'slow',     stat: 'SPD', label: 'SLOW',      desc: 'Decrease SPD by 50%.' },
+    { key: 'blind',    label: 'BLIND',     desc: "This mon's attacks have a 25% chance to miss." }
 ];
 const BASE_CRIT_CHANCE = 10; // every mon's crit chance before passives and items
+const DARKNESS_MAX_TOKENS = 50; // tokens are capped at 50 per side
+const BASE_MISS_CHANCE = 2;     // every attack's miss chance before evasion
+const BLIND_MISS_CHANCE = 25;
 const SHELL_MAX_STACKS = 45; // 45 x 2% = 90% cap (game clamps damage at x0.1)
 
 function freshStatusState() {
-    const s = { shell: 0 };
+    const s = { shell: 0, darkness: 0 };
     STAT_BUFFS.forEach(b => s[b.key] = false);
     STAT_BREAKS.forEach(b => s[b.key] = false);
     return s;
@@ -1836,6 +1846,10 @@ function buildStatusButtonsHTML(num) {
         <select id="shell-${num}" class="shell-select" onchange="onShellChange(${num})">
             ${buildShellOptions(num)}
         </select>
+        <label class="dmg-status-shell-label">DARKNESS tokens on this side (+2% evasion each)</label>
+        <select id="darkness-${num}" class="shell-select" onchange="onDarknessChange(${num})">
+            ${Array.from({ length: DARKNESS_MAX_TOKENS + 1 }, (_, i) => `<option value="${i}">${i === 0 ? 'None' : `x${i} (+${i * 2}% evasion)`}</option>`).join('')}
+        </select>
     `;
 }
 
@@ -1849,6 +1863,11 @@ function toggleStatus(num, key) {
 }
 
 // Called by the SHELL dropdown for a given slot.
+function onDarknessChange(num) {
+    slotStatusState[num].darkness = parseInt(document.getElementById(`darkness-${num}`)?.value) || 0;
+    calculateDamage();
+}
+
 function onShellChange(num) {
     const sel = document.getElementById(`shell-${num}`);
     slotStatusState[num].shell = sel ? (parseInt(sel.value) || 0) : 0;
@@ -1880,7 +1899,9 @@ function getStatusModifiersForSlot(num) {
         RES: (s.resUp ? 1.5 : 1) * (s.resBreak ? 0.5 : 1),
         SPD: (s.haste ? 1.5 : 1) * (s.slow ? 0.5 : 1),
         shellTokens: s.shell || 0,
-        hasBuff: STAT_BUFFS.some(b => s[b.key])
+        hasBuff: STAT_BUFFS.some(b => s[b.key]),
+        regen: !!s.regen, evade: !!s.evade, burrow: !!s.burrow, blind: !!s.blind,
+        darkness: s.darkness || 0
     };
 }
 
@@ -2441,6 +2462,24 @@ function calculateDamage() {
     else killChance = ((totalMax - currentHP) / (totalMax - totalMin)) * 100;
     killChance = clamp(killChance, 0, 100);
 
+    // Miss chance per hit (v0.830). BURROW, BLIND and EVADE are checked first,
+    // then: miss % = clamp(2 + passive/item evasion + 2 x DARKNESS tokens, 0, 100).
+    let evasion = getActiveItemEffects(defNum).evasionPercent || 0;
+    defPassives.forEach(name => {
+        const eff = passiveEffects[name] || {};
+        if (eff.evasionWhileBuffed && defStatusMods.hasBuff) evasion += eff.evasionWhileBuffed;
+        if (eff.evasionWithRegen && defStatusMods.regen) evasion += eff.evasionWithRegen;
+    });
+    const evasionMiss = clamp(BASE_MISS_CHANCE + evasion + 2 * defStatusMods.darkness, 0, 100);
+    const blindMiss = atkStatusMods.blind ? BLIND_MISS_CHANCE : 0;
+    let missNote;
+    if (defStatusMods.burrow) missNote = '100% (BURROW)';
+    else if (defStatusMods.evade) missNote = '100% for the next hit (EVADE)';
+    else {
+        const miss = 100 - (100 - blindMiss) * (100 - evasionMiss) / 100;
+        missNote = `${+miss.toFixed(1)}% per hit${blindMiss ? ' (with BLIND)' : ''}`;
+    }
+
     const critChance = critsIgnored ? 0 : clamp(BASE_CRIT_CHANCE + atkMods.critChanceBonus + itemCritChance, 0, 100);
 
     let effectivenessNote = "Neutral";
@@ -2454,6 +2493,7 @@ function calculateDamage() {
         ${hits > 1 ? `<br><span style="font-size:15px;">${hits} hits</span>` : ''}
         ${manualModifiers.forceCrit ? '<br><span style="color:#e74c3c;font-size:15px;">CRIT</span>' : ''}
         <br><span style="font-size:15px;">Kill chance: ${killChance.toFixed(0)}%</span>
+        <br><span style="font-size:15px;" title="Kill chance assumes every hit lands">Miss chance: ${missNote}</span>
         <br><span style="font-size:15px;">Crit chance: ${critChance}%${itemCritChance > 0 ? ` (${atkItem} +${itemCritChance}%)` : ''}</span>
         ${critsIgnored ? '<br><span style="font-size:15px;">SLIMEY STUFF: crits ignored while buffed</span>' : ''}
         ${moveTarget !== moveObj.target ? `<br><span style="font-size:15px;">Targets ${moveTarget}</span>` : ''}
